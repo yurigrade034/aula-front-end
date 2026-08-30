@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostLab - JSONPlaceholder</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="cabecalho">
+    <h1>PostLab</h1>
+    <button id="botao-recarregar" type="button">Recarregar dados</button>
+  </header>
+
+  <nav class="abas">
+    <button class="aba-botao ativa" type="button" data-aba="publicacoes">Publicações</button>
+    <button class="aba-botao" type="button" data-aba="usuarios">Usuários</button>
+    <button class="aba-botao" type="button" data-aba="tarefas">Tarefas</button>
+  </nav>
+
+  <main>
+    <section id="secao-publicacoes" class="aba-conteudo">
+      <section class="filtros">
+        <label for="campo-busca">Buscar pelo título</label>
+        <input id="campo-busca" type="search" placeholder="Buscar pelo título" />
+
+        <label for="filtro-usuario">Filtrar por autor</label>
+        <select id="filtro-usuario">
+          <option value="">Todos os autores</option>
+        </select>
+      </section>
+
+      <p id="contador-posts" aria-live="polite"></p>
+
+      <div id="estado-interface" role="status" aria-live="polite"></div>
+
+      <div id="lista-posts" class="grade-posts"></div>
+    </section>
+
+    <section id="secao-usuarios" class="aba-conteudo oculta">
+      <div class="usuarios-topo">
+        <div>
+          <span class="rotulo-destaque">Pessoas e empresas</span>
+          <h2>Usuários da API</h2>
+        </div>
+
+        <div class="busca-usuarios">
+          <label for="campo-busca-usuario">Buscar por nome, cidade ou empresa</label>
+          <input
+            id="campo-busca-usuario"
+            type="search"
+            placeholder="Ex.: Leanne, Gwenborough..."
+          />
+        </div>
+      </div>
+
+      <div class="usuarios-cabecalho-lista">
+        <div>
+          <span class="rotulo-destaque">Endpoint /users</span>
+          <h3>Usuários encontrados</h3>
+        </div>
+        <p id="contador-usuarios" aria-live="polite"></p>
+      </div>
+
+      <div id="estado-usuarios" role="status" aria-live="polite"></div>
+
+      <div id="lista-usuarios" class="grade-usuarios"></div>
+    </section>
+
+    <section id="secao-tarefas" class="aba-conteudo oculta">
+      <div class="tarefas-topo">
+        <div>
+          <span class="rotulo-destaque">Acompanhamento</span>
+          <h2>Filtre as tarefas</h2>
+        </div>
+
+        <div class="tarefas-filtros">
+          <div class="campo-filtro">
+            <label for="filtro-situacao">Situação</label>
+            <select id="filtro-situacao">
+              <option value="">Todas</option>
+              <option value="pendente">Pendente</option>
+              <option value="concluida">Concluída</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="filtro-responsavel">Responsável</label>
+            <select id="filtro-responsavel">
+              <option value="">Todos os usuários</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="usuarios-cabecalho-lista">
+        <div>
+          <span class="rotulo-destaque">Endpoint /todos</span>
+          <h3>Tarefas</h3>
+        </div>
+        <p id="contador-tarefas" aria-live="polite"></p>
+      </div>
+
+      <div id="estado-tarefas" role="status" aria-live="polite"></div>
+
+      <div id="lista-tarefas" class="lista-tarefas"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto PostLab - Consumo da API JSONPlaceholder</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
